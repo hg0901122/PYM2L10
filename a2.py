@@ -4,27 +4,32 @@ try:
 # 2) Take two numbers from the user in a single input, separated by a comma:
 #    a) Use `eval(input(...))` to read and convert the input.
 #    b) Store the two values in `num1` and `num2`.
-num1 = int(input("Enter a number: "))
-print(num1)
-num2 = int(input("Enter a number: "))
-print(num2)
+    num1, num2 = eval(input("Enter two numbers, sepirated by a comma: "))
 # 3) Perform division:
 #    a) Compute `result = num1 / num2`.
 #    b) Print the result.
-
+    results = num1 / num2
+    print(results)
 # 4) Handle possible errors using multiple `except` blocks:
-
+except ValueError as Valex:
+    print("Except: ValueError", Valex)
 # 5) If a `ZeroDivisionError` occurs (when `num2` is 0),
 #    print "Division by zero is error !!".
-
+except ZeroDivisionError as Zerex:
+    print("Except: ZeroDivisionError", Zerex)
 # 6) If a `SyntaxError` occurs (for example, the comma is missing or format is incorrect),
 #    print a message explaining the correct input format: "1, 2".
-
+except SyntaxError as Synex:
+    print("Except: SyntaxError", Synex)
 # 7) If any other error occurs, use a general `except` block
 #    and print "Wrong input".
-
+except:
+    print("Except: General")
 # 8) If no exception occurs in the `try` block, run the `else` block
 #    and print "No exceptions".
-
+else:
+    print("No exceptions")
 # 9) Run the `finally` block no matter what happens (error or no error),
 #    and print "This will execute no matter what".
+finally:
+    print("This will execute no matter what")
